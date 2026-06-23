@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #121110; }
+#root { container-type: size; position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+:root {
+  --bg: #f3ecd9; --bg-deep: #ece2c9; --surface: #faf6ec; --fg: #161513;
+  --muted: #2a2622; --accent: #f0a87a; --accent-strong: #e88c5a;
+  --butter: #f0c860; --moss: #5b7a4a;
+}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  REPLACE THESE FILES WITH YOUR OWN:                        ║
+  ║                                                            ║
+  ║  1. YOUR-TALKING-HEAD.mp4  → your face-cam video           ║
+  ║  2. YOUR-BROLL.mp4         → any B-roll / screen recording ║
+  ║  3. YOUR-AUDIO.m4a         → your voiceover (optional)     ║
+  ║                                                            ║
+  ║  Then run: npx hyperframes preview                         ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!-- ===== SCENE 1: HOOK — Kinetic Text Over Dark Grid (0-3s) ===== -->
+<div id="s1" class="clip" data-start="0" data-duration="2.99" data-track-index="0" style="
+  position:absolute;inset:0;width:100%;height:100%;
+  background:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px),#121110;
+  background-size:48px 48px,48px 48px,auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <!-- CHANGE THIS TEXT TO YOUR HOOK -->
+    <div id="s1-line1" style="font:700 90px/0.96 system-ui,sans-serif;color:#faf6ec;letter-spacing:-3px;text-align:center;opacity:0;">Your Hook</div>
+    <div id="s1-line2" style="font:italic 700 90px/0.96 Georgia,serif;color:var(--accent);text-align:center;opacity:0;background:var(--accent-strong);padding:8px 32px;border-radius:999px;">Goes Here</div>
+    <div id="s1-underline" style="width:400px;height:8px;background:var(--accent-strong);border-radius:999px;transform:scaleX(0);transform-origin:left center;margin-top:16px;"></div>
+  </div>
+</div>
+
+<!-- ===== SCENE 2: YOUR TALKING HEAD + B-ROLL SPLIT (3-8s) ===== -->
+<div id="s2" class="clip" data-start="3" data-duration="4.99" data-track-index="1" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);width:100%;height:100%;">
+    <!-- TOP: Your B-roll (replace src with your file) -->
+    <div style="position:absolute;top:0;left:0;right:0;height:54%;overflow:hidden;border-bottom:3px solid var(--fg);">
+      <video id="s2-broll" class="clip" data-start="3" data-duration="4.99" data-track-index="5" data-media-start="0"
+        src="../assets/YOUR-BROLL.mp4" muted playsinline
+        style="width:100%;height:100%;object-fit:cover;"></video>
+    </div>
+    <!-- BOTTOM: Your talking head (replace src with your file) -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:46%;overflow:hidden;">
+      <video id="s2-head" class="clip" data-start="3" data-duration="4.99" data-track-index="6" data-media-start="0"
+        src="../voiceover/YOUR-TALKING-HEAD.mp4" muted playsinline
+        style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;"></video>
+    </div>
+    <!-- Seam caption (CHANGE THIS TEXT) -->
+    <div id="s2-seam" style="position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);z-index:10;background:var(--fg);padding:12px 36px;border-radius:999px;opacity:0;">
+      <span style="font:700 24px/1.4 system-ui,sans-serif;color:var(--bg);">Your caption </span>
+      <span style="font:italic 700 24px/1.4 Georgia,serif;color:var(--butter);">here</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 3: FULL-FRAME YOUR VIDEO (8-12s) ===== -->
+<div id="s3" class="clip" data-start="8" data-duration="3.99" data-track-index="2" style="
+  position:absolute;inset:0;width:100%;height:100%;overflow:hidden;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);width:100%;height:100%;">
+    <!-- Full-frame talking head (replace src) -->
+    <video id="s3-video" class="clip" data-start="8" data-duration="3.99" data-track-index="7" data-media-start="5"
+      src="../voiceover/YOUR-TALKING-HEAD.mp4" muted playsinline
+      style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;"></video>
+    <!-- Overlay text bar -->
+    <div id="s3-bar" style="position:absolute;bottom:20%;left:50%;transform:translateX(-50%);background:var(--fg);padding:14px 40px;border-radius:999px;opacity:0;">
+      <span style="font:700 28px/1 system-ui,sans-serif;color:var(--bg);text-transform:uppercase;letter-spacing:2px;">YOUR KEY POINT</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 4: CTA / CLOSER (12-15s) ===== -->
+<div id="s4" class="clip" data-start="12" data-duration="3" data-track-index="3" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:28px;">
+    <!-- CTA headline (CHANGE THIS) -->
+    <div id="s4-headline" style="font:700 80px/0.96 system-ui,sans-serif;color:var(--fg);text-align:center;opacity:0;">Follow for more</div>
+    <!-- Button -->
+    <div id="s4-btn" style="background:var(--fg);border-radius:999px;padding:20px 56px;opacity:0;">
+      <div style="font:700 18px/1 monospace;text-transform:uppercase;letter-spacing:3px;color:var(--bg);">@YOUR_HANDLE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUDIO (replace with your voiceover or music) ===== -->
+<!-- <audio id="master-audio" class="clip" data-start="0" data-duration="15" data-track-index="9" src="../assets/YOUR-AUDIO.m4a"></audio> -->
+
+</div><!-- end #root -->
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set(".cam", { force3D: true });
+
+// === SCENE 1: Hook text animation (0-3s) ===
+tl.fromTo("#s1 .cam", { scale: 1 }, { scale: 1.05, duration: 2.99, ease: "power1.inOut" }, 0);
+tl.fromTo("#s1-line1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+tl.fromTo("#s1-line2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+tl.to("#s1-underline", { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.9);
+
+// === SCENE 2: Split screen with caption (3-8s) ===
+tl.fromTo("#s2 .cam", { xPercent: 0 }, { xPercent: 0.5, duration: 4.99, ease: "power1.inOut" }, 3);
+tl.fromTo("#s2-seam", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.8);
+
+// === SCENE 3: Full-frame with overlay bar (8-12s) ===
+tl.fromTo("#s3 .cam", { scale: 1 }, { scale: 1.08, duration: 3.99, ease: "power1.inOut" }, 8);
+tl.fromTo("#s3-bar", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.5);
+
+// === SCENE 4: CTA closer (12-15s) ===
+tl.fromTo("#s4-headline", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.2);
+tl.fromTo("#s4-btn", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 12.8);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

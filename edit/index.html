@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Medium.woff2") format("woff2"); font-weight: 500; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #161513; }
+#root { container-type: size; position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+:root {
+  --bg: #f3ecd9; --bg-deep: #ece2c9; --surface: #faf6ec; --fg: #161513;
+  --muted: #2a2622; --accent: #f0a87a; --accent-strong: #e88c5a;
+  --butter: #f0c860; --moss: #5b7a4a; --sky: #b8c8d8; --plum: #6b4a7a;
+}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+
+
+<!-- S1: HOOK — Dark Grid + Kinetic Text (0-2.2s) -->
+<div id="s1" class="clip" data-start="0" data-duration="2.19" data-track-index="0" style="
+  position:absolute;inset:0;width:100%;height:100%;
+  background:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px),#121110;
+  background-size:48px 48px,48px 48px,auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:12px;">
+    <div id="s1-cell" style="position:absolute;top:35%;left:22%;width:48px;height:48px;background:var(--accent-strong);filter:blur(2px);opacity:0;"></div>
+    <div id="s1-line1" style="font:500 97px/0.96 'Space Grotesk',sans-serif;color:#faf6ec;letter-spacing:-3px;text-align:center;opacity:0;">AI Just</div>
+    <div id="s1-line2" style="font:italic 400 97px/0.96 'Instrument Serif',serif;color:var(--accent);text-align:center;opacity:0;background:var(--accent-strong);padding:4px 28px;border-radius:999px;">Changed</div>
+    <div id="s1-line3" style="font:500 64px/1.0 'Space Grotesk',sans-serif;color:#faf6ec;letter-spacing:-2px;text-align:center;text-transform:uppercase;opacity:0;margin-top:8px;">CONTENT CREATION</div>
+    <div id="s1-underline" style="width:380px;height:8px;background:var(--accent-strong);border-radius:999px;transform:scaleX(0);transform-origin:left center;margin-top:12px;"></div>
+  </div>
+</div>
+
+
+<!-- S2: CONTEXT — Stacked Split + Cards (2.2-5.0s) -->
+<div id="s2" class="clip" data-start="2.2" data-duration="2.79" data-track-index="1" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);width:100%;height:100%;">
+    <div id="s2-top" style="position:absolute;top:0;left:0;right:0;height:54%;background:var(--bg-deep);overflow:hidden;border-bottom:2px solid var(--fg);">
+      <div id="s2-card1" style="position:absolute;top:18%;left:8%;background:var(--surface);border:2px solid var(--fg);border-radius:22px;padding:24px 28px;box-shadow:0 4px 0 var(--fg);opacity:0;">
+        <div style="font:500 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;">AGENT</div>
+        <div style="font:500 28px/1.2 'Space Grotesk',sans-serif;color:var(--fg);">Video Editor</div>
+      </div>
+      <div id="s2-card2" style="position:absolute;top:38%;right:8%;background:var(--surface);border:2px solid var(--fg);border-radius:22px;padding:24px 28px;box-shadow:0 4px 0 var(--fg);opacity:0;">
+        <div style="font:500 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;">STATUS</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--moss);border:1.5px solid var(--fg);"></div>
+          <div style="font:500 24px/1.2 'Space Grotesk',sans-serif;color:var(--fg);">READY</div>
+        </div>
+      </div>
+      <div id="s2-card3" style="position:absolute;top:62%;left:15%;background:var(--butter);border:2px solid var(--fg);border-radius:999px;padding:14px 28px;box-shadow:0 3px 0 var(--fg);opacity:0;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--fg);">MOTION GRAPHICS</div>
+      </div>
+    </div>
+    <div id="s2-bottom" style="position:absolute;bottom:0;left:0;right:0;height:46%;background:linear-gradient(135deg,#1a1714 0%,#2a2622 100%);display:flex;align-items:center;justify-content:center;">
+      <div style="width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;">
+        <div style="font:500 36px/1 'Space Grotesk',sans-serif;color:var(--accent);">YOU</div>
+      </div>
+    </div>
+    <div id="s2-seam" style="position:absolute;top:54%;left:50%;z-index:10;background:var(--fg);padding:10px 32px;border-radius:999px;opacity:0;">
+      <span style="font:500 22px/1.4 'Space Grotesk',sans-serif;color:var(--bg);">What creators </span>
+      <span style="font:italic 400 22px/1.4 'Instrument Serif',serif;color:var(--butter);">need</span>
+      <span style="font:500 22px/1.4 'Space Grotesk',sans-serif;color:var(--bg);"> to know</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- S3: REVEAL — Stat Counter + Chips (5.0-8.5s) -->
+<div id="s3" class="clip" data-start="5" data-duration="3.49" data-track-index="2" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:20px;">
+    <div id="s3-stage" style="background:var(--bg-deep);border:2px solid var(--fg);border-radius:32px;padding:60px 80px;box-shadow:0 6px 0 var(--fg);display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;">
+      <div style="font:500 13px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:3px;color:var(--muted);">POSSIBILITIES</div>
+      <div id="s3-number" style="font:500 240px/0.88 'Space Grotesk',sans-serif;color:var(--fg);letter-spacing:-12px;opacity:0;">&#8734;</div>
+      <div id="s3-subtitle" style="font:italic 400 42px/1 'Instrument Serif',serif;color:var(--accent-strong);opacity:0;">infinite</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px;">
+      <div id="s3-chip1" style="background:var(--surface);border:2px solid var(--fg);border-radius:999px;padding:12px 24px;box-shadow:0 3px 0 var(--fg);font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--fg);opacity:0;">REELS</div>
+      <div id="s3-chip2" style="background:var(--accent);border:2px solid var(--fg);border-radius:999px;padding:12px 24px;box-shadow:0 3px 0 var(--fg);font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--fg);opacity:0;">SHORTS</div>
+      <div id="s3-chip3" style="background:var(--butter);border:2px solid var(--fg);border-radius:999px;padding:12px 24px;box-shadow:0 3px 0 var(--fg);font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--fg);opacity:0;">TIKTOK</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S4: CTA — Headline + Button (8.5-11.0s) -->
+<div id="s4" class="clip" data-start="8.5" data-duration="2.49" data-track-index="3" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:32px;">
+    <div style="text-align:center;">
+      <div id="s4-line1" style="font:500 86px/0.96 'Space Grotesk',sans-serif;color:var(--fg);letter-spacing:-3px;opacity:0;">Start</div>
+      <div id="s4-line2" style="font:italic 400 86px/0.96 'Instrument Serif',serif;color:var(--fg);opacity:0;">
+        <span style="background:var(--butter);padding:4px 32px;border-radius:999px;">Creating</span>
+      </div>
+    </div>
+    <div id="s4-btn" style="background:var(--fg);border:2px solid var(--fg);border-radius:999px;padding:24px 64px;box-shadow:0 5px 0 var(--muted);opacity:0;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:14px;height:14px;border-radius:50%;background:var(--bg);"></div>
+        <div style="font:500 18px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:3px;color:var(--bg);">TRY NOW</div>
+      </div>
+    </div>
+    <div id="s4-chip" style="background:var(--accent);border:1.5px solid var(--fg);border-radius:999px;padding:10px 22px;font:500 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--fg);opacity:0;">FREE FOREVER</div>
+  </div>
+</div>
+
+
+<!-- S5: CLOSER — Identity Cover (11.0-12.0s) -->
+<div id="s5" class="clip" data-start="11" data-duration="1" data-track-index="4" style="
+  position:absolute;inset:0;width:100%;height:100%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div class="cam" style="will-change:transform;backface-visibility:hidden;transform:translateZ(0);display:flex;flex-direction:column;align-items:center;gap:20px;">
+    <div style="display:flex;align-items:baseline;gap:8px;">
+      <div id="s5-word" style="font:500 140px/0.84 'Space Grotesk',sans-serif;color:var(--fg);letter-spacing:-8px;opacity:0;">VIBE</div>
+      <div id="s5-italic" style="font:italic 400 140px/0.84 'Instrument Serif',serif;color:var(--fg);background:var(--accent);padding:0 24px;border-radius:999px;opacity:0;">life</div>
+    </div>
+    <div id="s5-chip" style="background:var(--surface);border:1.5px solid var(--fg);border-radius:999px;padding:12px 28px;box-shadow:0 3px 0 var(--fg);font:500 12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2.5px;color:var(--fg);opacity:0;">CREATE LIKE A PRO</div>
+  </div>
+</div>
+
+<!-- AUDIO: pre-mixed master -->
+<audio id="master-audio" class="clip" data-start="0" data-duration="12" data-track-index="9" src="master_audio.m4a"></audio>
+
+</div><!-- end #root -->
+
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set(".cam", { force3D: true });
+
+// === S1: HOOK (0-2.2s) ===
+tl.fromTo("#s1 .cam", { scale: 1.0 }, { scale: 1.06, duration: 2.19, ease: "power1.inOut" }, 0);
+tl.to("#s1-cell", { opacity: 0.8, duration: 0.15, ease: "power2.out" }, 0.1);
+tl.to("#s1-cell", { opacity: 0.3, duration: 0.4, ease: "power1.out" }, 0.3);
+tl.fromTo("#s1-line1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.2);
+tl.fromTo("#s1-line2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.38);
+tl.fromTo("#s1-line3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.58);
+tl.to("#s1-underline", { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0.8);
+
+// === S2: CONTEXT (2.2-5.0s) ===
+tl.fromTo("#s2 .cam", { xPercent: 0 }, { xPercent: 0.8, duration: 2.79, ease: "power1.inOut" }, 2.2);
+tl.fromTo("#s2-card1", { opacity: 0, y: 60, rotation: -1 }, { opacity: 1, y: 0, rotation: -1, duration: 0.45, ease: "power3.out" }, 2.4);
+tl.fromTo("#s2-card2", { opacity: 0, y: 60, rotation: 1.5 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.45, ease: "power3.out" }, 2.6);
+tl.fromTo("#s2-card3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.85);
+tl.fromTo("#s2-seam", { opacity: 0, scale: 0, xPercent: -50, yPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, yPercent: -50, duration: 0.3, ease: "back.out(2)" }, 3.2);
+
+// === S3: REVEAL (5.0-8.5s) ===
+tl.fromTo("#s3-stage", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 5.1);
+tl.fromTo("#s3-number", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 6.6);
+tl.fromTo("#s3-subtitle", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 7.0);
+tl.fromTo("#s3-chip1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.2);
+tl.fromTo("#s3-chip2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.4);
+tl.fromTo("#s3-chip3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.6);
+
+// === S4: CTA (8.5-11.0s) ===
+tl.fromTo("#s4 .cam", { scale: 1.04 }, { scale: 1.0, duration: 2.49, ease: "power1.inOut" }, 8.5);
+tl.fromTo("#s4-line1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 8.6);
+tl.fromTo("#s4-line2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 8.8);
+tl.fromTo("#s4-btn", { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 9.2);
+tl.fromTo("#s4-chip", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 9.6);
+
+// === S5: CLOSER (11.0-12.0s) ===
+tl.fromTo("#s5-word", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 11.05);
+tl.fromTo("#s5-italic", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 11.15);
+tl.fromTo("#s5-chip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 11.4);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

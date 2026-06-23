@@ -1,0 +1,60 @@
+{
+  "project": "instagram-reel-ai-content",
+  "style": "vibe-life",
+  "aspect": "9:16",
+  "resolution": "1080x1920",
+  "duration_target": 12,
+  "beats": [
+    {
+      "beat": "S1",
+      "timestamp": "0-2.2",
+      "asset": null,
+      "type": "motion-graphic",
+      "status": "build-in-editor",
+      "notes": "Kinetic text explosion on dark grid — editorial headline with serif italic accent"
+    },
+    {
+      "beat": "S2",
+      "timestamp": "2.2-5.0",
+      "asset": null,
+      "type": "motion-graphic",
+      "status": "build-in-editor",
+      "notes": "Floating UI card cascade in top panel; talking-head placeholder in bottom panel"
+    },
+    {
+      "beat": "S3",
+      "timestamp": "5.0-8.5",
+      "asset": null,
+      "type": "motion-graphic",
+      "status": "build-in-editor",
+      "notes": "Stat counter with infinity symbol, floating chips, paper stage ground"
+    },
+    {
+      "beat": "S4",
+      "timestamp": "8.5-11.0",
+      "asset": null,
+      "type": "motion-graphic",
+      "status": "build-in-editor",
+      "notes": "CTA section — editorial headline + giant button entrance"
+    },
+    {
+      "beat": "S5",
+      "timestamp": "11.0-12.0",
+      "asset": null,
+      "type": "motion-graphic",
+      "status": "build-in-editor",
+      "notes": "Identity cover closer — wordmark + tagline chip"
+    }
+  ],
+  "fonts": [
+    { "family": "Space Grotesk", "role": "display-sans", "file": "fonts/SpaceGrotesk-Medium.woff2" },
+    { "family": "Instrument Serif", "role": "accent-italic", "file": "fonts/InstrumentSerif-Italic.woff2" },
+    { "family": "JetBrains Mono", "role": "mono-label", "file": "fonts/JetBrainsMono-Medium.woff2" }
+  ],
+  "sfx_plan": [
+    { "name": "whoosh", "use": "text/panel entrances and exits", "file": "assets/sfx/whoosh.wav" },
+    { "name": "click", "use": "pill/chip/button landings", "file": "assets/sfx/click.wav" },
+    { "name": "riser", "use": "build into stat reveal", "file": "assets/sfx/riser.wav" },
+    { "name": "impact", "use": "number/stat landing", "file": "assets/sfx/impact.wav" }
+  ]
+}
