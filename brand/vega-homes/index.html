@@ -1,0 +1,368 @@
+<title>Vega Homes Luxury Theme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@500;600;700&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: a printed brand book — stone ground, oxblood + champagne, wide margins, sections set like plates in a property brochure */
+:root{
+  /* brand constants: never change with theme (they ARE the posts) */
+  --oxblood:#6E1A1F; --garnet:#8C2A2E; --champagne:#C8A96A; --stone:#D9D6D0; --ivory:#F5F1EA; --onyx:#16120F;
+  --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-caps:"Montserrat","Gotham","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+  /* page tokens: light */
+  --bg:#ECE9E3; --surface:#F7F4EE; --fg:#1E1714; --muted:#6B605A; --line:#D3CCC2; --accent:#7A1F24; --accent-2:#9A7B3E;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141010; --surface:#1D1716; --fg:#EFE8DE; --muted:#A89C91; --line:#352B28; --accent:#D99A93; --accent-2:#C8A96A; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141010; --surface:#1D1716; --fg:#EFE8DE; --muted:#A89C91; --line:#352B28; --accent:#D99A93; --accent-2:#C8A96A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;line-height:1.08}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.eyebrow{font:600 .72rem/1 var(--f-caps);letter-spacing:.28em;text-transform:uppercase;color:var(--accent-2)}
+.lede{color:var(--muted);max-width:62ch;font-weight:300;font-size:1.05rem}
+section{padding-block:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--line)}
+.head{display:grid;gap:.9rem;margin-bottom:2.5rem}
+
+/* HERO — the brand at full dress */
+.hero{background:var(--onyx);color:var(--ivory);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:3.5rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);color:var(--ivory)}
+.hero h1 em{color:var(--champagne)}
+.hero .lede{color:#BDB2A6}
+.hero .eyebrow{color:var(--champagne)}
+.hero-copy{display:grid;gap:1.4rem;min-width:0}
+.hero-mark{justify-self:center;width:min(340px,80%);position:relative}
+.hero-mark img{display:block;width:100%}
+.hero-mark::after{content:"";position:absolute;inset:-14% -14%;border:1px solid rgba(200,169,106,.35);pointer-events:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;padding-top:1.4rem;border-top:1px solid rgba(200,169,106,.3)}
+.hero-meta div{font:500 .7rem/1.5 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;color:#9E9286}
+.hero-meta b{display:block;font:400 1.05rem/1.3 var(--f-display);letter-spacing:0;text-transform:none;color:var(--ivory)}
+
+/* PALETTE */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw{display:grid;grid-template-rows:170px auto;background:var(--surface);border:1px solid var(--line);min-width:0}
+.sw .chip{position:relative}
+.sw .chip span{position:absolute;left:12px;bottom:10px;font:600 .62rem/1 var(--f-caps);letter-spacing:.2em}
+.sw .info{padding:12px;display:grid;gap:4px}
+.sw .name{font:400 1.1rem/1.2 var(--f-display)}
+.sw .role{font-size:.82rem;color:var(--muted);line-height:1.4}
+.sw button{justify-self:start;margin-top:6px;font:500 .78rem/1 var(--f-caps);letter-spacing:.06em;color:var(--fg);background:none;border:1px solid var(--line);padding:7px 9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.sw button:hover,.sw button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.ratio{display:flex;height:46px;margin-top:22px;border:1px solid var(--line)}
+.ratio div{display:flex;align-items:center;padding-inline:12px;font:600 .66rem/1 var(--f-caps);letter-spacing:.16em;white-space:nowrap;overflow:hidden}
+.ratio-note{margin-top:10px;color:var(--muted);font-size:.9rem}
+
+/* TYPE */
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{background:var(--surface);border:1px solid var(--line);padding:26px;display:grid;gap:14px;align-content:start;min-width:0}
+.tcard .spec{font:500 .7rem/1.5 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.t-display{font:400 3.4rem/1 var(--f-display)}
+.t-display i{color:var(--accent)}
+.t-caps{font:700 1.5rem/1.2 var(--f-caps);letter-spacing:.32em;text-transform:uppercase}
+.t-body{font:300 1.05rem/1.6 var(--f-body)}
+.scale{margin-top:16px;background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+.scale table{width:100%;border-collapse:collapse;min-width:620px}
+.scale td,.scale th{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.scale th{font:600 .66rem/1 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scale td:first-child{font:600 .72rem/1 var(--f-caps);letter-spacing:.14em;color:var(--accent-2);white-space:nowrap}
+.scale td:last-child{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* FEED */
+.feed-shell{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:3rem;align-items:start}
+.phone{background:var(--surface);border:1px solid var(--line);padding:18px 0 0;min-width:0}
+.annot,.feed-shell>*{min-width:0}
+.profile{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:0 16px;align-items:center}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--oxblood);display:grid;place-items:center;outline:2px solid var(--champagne);outline-offset:3px}
+.avatar img{width:62%}
+.stats{display:flex;justify-content:space-around;text-align:center;font-size:.78rem;color:var(--muted)}
+.stats b{display:block;font:600 1rem/1.2 var(--f-caps);color:var(--fg)}
+.bio{padding:14px 16px 0;font-size:.86rem;line-height:1.5}
+.bio b{font-family:var(--f-caps);font-weight:600;font-size:.82rem}
+.bio .cat{color:var(--muted)}
+.bio .link{color:var(--accent)}
+.highlights{display:flex;gap:14px;padding:16px;overflow-x:auto}
+.hl{display:grid;justify-items:center;gap:6px;font-size:.7rem;flex:none}
+.hl i{width:58px;height:58px;border-radius:50%;background:var(--onyx);border:1px solid var(--champagne);display:grid;place-items:center;font:italic 400 1.2rem/1 var(--f-display);color:var(--champagne);outline:1px solid var(--line);outline-offset:3px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid var(--line)}
+
+/* --- posts (fixed brand colors in both themes) --- */
+.post{aspect-ratio:4/5;position:relative;overflow:hidden;container-type:inline-size;max-width:100%}
+.post *{margin:0}
+.p-cap{font:600 5.2cqw/1 var(--f-caps);letter-spacing:.3em;text-transform:uppercase}
+.p-disp{font:400 13cqw/.98 var(--f-display)}
+.p-disp i{font-style:italic}
+.photo{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(22,18,15,0) 35%,rgba(22,18,15,.85) 100%),
+  linear-gradient(115deg,#3b2f2a 0%,#6d5a4c 38%,#b49c80 55%,#7b6656 70%,#2a211d 100%)}
+.photo.b{background:linear-gradient(180deg,rgba(22,18,15,.1),rgba(22,18,15,.8)),linear-gradient(160deg,#1f2a2e,#4a5a5c 45%,#c9b694 60%,#2b2421)}
+.photo.c{background:linear-gradient(180deg,rgba(110,26,31,0) 30%,rgba(110,26,31,.9)),linear-gradient(200deg,#e9dfcf,#b7a58b 50%,#5e4c3f)}
+.towers{position:absolute;right:8%;bottom:0;display:flex;align-items:flex-end;gap:3cqw;height:70%}
+.towers span{width:7cqw;background:currentColor;transform:skewY(-12deg);transform-origin:bottom}
+.towers span:nth-child(1){height:100%}.towers span:nth-child(2){height:78%}.towers span:nth-child(3){height:52%}
+.frame{position:absolute;inset:5cqw;border:1px solid rgba(200,169,106,.55)}
+.p-in{position:absolute;inset:0;padding:9cqw 8cqw;display:flex;flex-direction:column;justify-content:space-between}
+.tag{align-self:flex-start;font:600 4cqw/1 var(--f-caps);letter-spacing:.24em;text-transform:uppercase;padding:2.6cqw 3.4cqw;border:1px solid currentColor}
+.rule{display:flex;align-items:center;gap:3cqw}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.mini-logo{width:22cqw}
+.num{font:400 34cqw/.85 var(--f-display)}
+
+.annot{display:grid;gap:1.4rem;align-content:start}
+.annot ol{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:a}
+.annot li{counter-increment:a;display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.annot li::before{content:counter(a);font:italic 400 1.5rem/1 var(--f-display);color:var(--accent)}
+.annot li b{font:600 .74rem/1.4 var(--f-caps);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2px}
+.annot li span{color:var(--muted);font-size:.93rem}
+
+/* STORIES */
+.stories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.story{aspect-ratio:9/16;position:relative;overflow:hidden;container-type:inline-size;max-width:100%}
+.story .p-in{padding:12cqw 9cqw}
+.story .p-disp{font-size:15cqw}
+.story .p-cap{font-size:4.6cqw}
+.cta{align-self:stretch;text-align:center;font:600 4.4cqw/1 var(--f-caps);letter-spacing:.24em;text-transform:uppercase;padding:5cqw;border:1px solid currentColor}
+.slabel{margin-top:10px;font:600 .68rem/1.3 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* VOICE */
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);padding:26px;display:grid;gap:14px;align-content:start;min-width:0}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{font:500 .74rem/1 var(--f-caps);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line)}
+.words.no span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent)}
+.swap{display:grid;gap:10px}
+.swap div{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.92rem;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.swap s{color:var(--muted);text-decoration-color:var(--accent)}
+.caption{font-size:.94rem;white-space:pre-line;border-left:2px solid var(--accent-2);padding-left:16px}
+.copybtn{justify-self:start;font:600 .7rem/1 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;background:var(--fg);color:var(--bg);border:0;padding:11px 14px;cursor:pointer}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* CALENDAR */
+.cal{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.cal table{width:100%;border-collapse:collapse;min-width:760px}
+.cal th,.cal td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cal th{font:600 .66rem/1 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cal td:first-child{font:400 1.2rem/1.2 var(--f-display);white-space:nowrap}
+.pill{display:inline-block;font:600 .62rem/1 var(--f-caps);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;color:var(--ivory)}
+.pill.l{background:var(--oxblood)}.pill.s{background:#5A4A2A}.pill.c{background:#3D3633}.pill.t{background:#7A5A2E}
+.cal td small{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+
+/* RULES */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rules ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rules li{padding-left:24px;position:relative;font-size:.95rem}
+.rules .do li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:1px;background:var(--accent-2)}
+.rules .dont li::before{content:"×";position:absolute;left:0;top:0;color:var(--accent);font-weight:500}
+
+footer{padding-block:3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font:600 .72rem/1 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;padding:12px 16px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+@media (max-width:1000px){.swatches{grid-template-columns:repeat(3,1fr)}.stories{grid-template-columns:repeat(2,1fr)}.feed-shell{grid-template-columns:1fr}.phone{max-width:420px}}
+@media (max-width:760px){.hero .wrap,.type-grid,.voice,.rules{grid-template-columns:1fr}.hero-mark{width:min(240px,70%);grid-row:1}}
+@media (max-width:480px){.swatches{grid-template-columns:repeat(2,1fr)}.sw{grid-template-rows:120px auto}.ratio div{padding-inline:6px;font-size:.56rem;letter-spacing:.08em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Brand theme · Social media kit · 2026</p>
+      <h1>Vega Homes,<br><em>Luxury Living</em></h1>
+      <p class="lede">The colors, typefaces, post layouts and voice for every Vega Homes feed, story and reel. Built from the lion-and-towers mark: oxblood for authority, champagne for finish, stone for calm.</p>
+      <div class="hero-meta">
+        <div>Primary<b>Vega Oxblood</b></div>
+        <div>Display face<b>Bodoni Moda</b></div>
+        <div>Feed rhythm<b>3 per row, 9-grid</b></div>
+      </div>
+    </div>
+    <div class="hero-mark"><img src="logo-champagne.png" alt="Vega Homes lion and towers logo in champagne"></div>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">01 · Palette</p><h2>Six colors, one red</h2><p class="lede">Oxblood comes straight from the logo. Every post uses it, either as the ground or as the one accent. Champagne is only for thin lines, small caps and the logo on dark grounds. Tap any code to copy it.</p></div>
+  <div class="swatches" id="swatches"></div>
+  <div class="ratio" aria-label="Color usage ratio">
+    <div style="flex:40;background:var(--onyx);color:var(--champagne)">ONYX + OXBLOOD 40%</div>
+    <div style="flex:35;background:var(--stone);color:var(--oxblood)">STONE + IVORY 35%</div>
+    <div style="flex:15;background:#7a6656;color:var(--ivory)">PHOTO 15%</div>
+    <div style="flex:10;background:var(--champagne);color:var(--onyx)">GOLD 10%</div>
+  </div>
+  <p class="ratio-note">Share of the grid across a month. Gold stays near 10%: past that it reads as costume jewellery, not luxury.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">02 · Typography</p><h2>A serif for feeling, caps for fact</h2><p class="lede">Bodoni Moda carries the emotion: headlines, place names, one italic word. Montserrat in wide-tracked capitals echoes the HOMES line of the logo and carries facts: price, BHK, location. Jost is the reading face for captions and carousels. All three are free on Google Fonts and Canva.</p></div>
+  <div class="type-grid">
+    <div class="tcard"><p class="spec">Display · Bodoni Moda 400 / Italic</p><p class="t-display">Live <i>above</i><br>the city</p><p class="spec">Headlines · 1 italic word max</p></div>
+    <div class="tcard"><p class="spec">Caps · Montserrat 600 · +300 tracking</p><p class="t-caps">4 BHK<br>Sky Villa</p><p class="spec">Labels, specs, CTAs · always uppercase</p></div>
+    <div class="tcard"><p class="spec">Body · Jost 300 / 400</p><p class="t-body">Double-height living rooms, a private deck on the 32nd floor, and morning light from three sides. Viewing by appointment.</p><p class="spec">Captions, carousel text, website</p></div>
+  </div>
+  <div class="scale"><table>
+    <thead><tr><th>Role</th><th>Setting</th><th>Size on 1080 × 1350 post</th></tr></thead>
+    <tbody>
+      <tr><td>HEADLINE</td><td style="font:400 2rem/1 var(--f-display)">The Vega <i>Residences</i></td><td>120–150 px · lh 1.0</td></tr>
+      <tr><td>SUBHEAD</td><td style="font:italic 400 1.35rem/1.2 var(--f-display)">Ready to move, Q1 2027</td><td>56–64 px</td></tr>
+      <tr><td>LABEL</td><td style="font:600 .82rem/1 var(--f-caps);letter-spacing:.3em">EXCLUSIVE LAUNCH</td><td>30–34 px · +300</td></tr>
+      <tr><td>SPEC</td><td style="font:500 .9rem/1 var(--f-caps);letter-spacing:.14em">3 &amp; 4 BHK · 2,450–3,800 SQ FT</td><td>32–36 px · +140</td></tr>
+      <tr><td>BODY</td><td style="font:300 1rem/1.5 var(--f-body)">Clubhouse, infinity pool and 24×7 concierge.</td><td>36–40 px · lh 1.45</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">03 · The feed</p><h2>A grid that reads like a brochure</h2><p class="lede">The nine posts below are one planned month. Dark and light tiles alternate so no two oxblood squares touch, and the middle column carries the big statements.</p></div>
+  <div class="feed-shell">
+    <div class="phone">
+      <div class="profile">
+        <div class="avatar"><img src="logo-ivory.png" alt=""></div>
+        <div class="stats"><div><b>248</b>posts</div><div><b>18.4K</b>followers</div><div><b>312</b>following</div></div>
+      </div>
+      <div class="bio"><b>VEGA HOMES</b><br><span class="cat">Real estate developer</span><br>Residences crafted for the few.<br>Luxury 3 &amp; 4 BHK · Ready &amp; upcoming<br>Private viewings by appointment ↓<br><span class="link">vegahomes.in/visit</span></div>
+      <div class="highlights">
+        <div class="hl"><i>R</i>Residences</div><div class="hl"><i>A</i>Amenities</div><div class="hl"><i>P</i>Progress</div><div class="hl"><i>O</i>Owners</div><div class="hl"><i>V</i>Visit</div>
+      </div>
+      <div class="grid9">
+        <!-- 1 listing photo -->
+        <div class="post"><div class="photo"></div><div class="p-in" style="color:var(--ivory)"><p class="tag" style="color:var(--champagne)">New launch</p><div><p class="p-disp" style="font-size:11cqw">The <i>Aurum</i><br>Residences</p><p class="p-cap" style="font-size:3.6cqw;margin-top:3cqw;color:var(--champagne)">4 BHK · From ₹4.2 Cr</p></div></div></div>
+        <!-- 2 brand statement -->
+        <div class="post" style="background:var(--oxblood);color:var(--ivory)"><div class="frame"></div><div class="p-in" style="align-items:center;text-align:center;justify-content:center;gap:6cqw"><img class="mini-logo" src="logo-champagne.png" alt=""><p class="p-disp">Built <i>for</i><br>legacy</p><p class="p-cap rule" style="color:var(--champagne);align-self:stretch">Vega Homes</p></div></div>
+        <!-- 3 amenity -->
+        <div class="post"><div class="photo b"></div><div class="p-in" style="color:var(--ivory)"><p class="p-cap" style="color:var(--champagne)">Amenities · 01</p><p class="p-disp" style="font-size:11cqw">Infinity pool,<br><i>32 floors up</i></p></div></div>
+        <!-- 4 quote, stone -->
+        <div class="post" style="background:var(--stone);color:var(--oxblood)"><div class="p-in"><p class="p-disp" style="font-size:24cqw;line-height:.6">“</p><p class="p-disp" style="font-size:9.5cqw">A home should feel like <i>arriving</i>, every single day.</p><p class="p-cap" style="font-size:3.6cqw">— Founder, Vega Homes</p></div></div>
+        <!-- 5 hero stat onyx -->
+        <div class="post" style="background:var(--onyx);color:var(--ivory)"><div class="towers" style="color:rgba(200,169,106,.16)"><span></span><span></span><span></span></div><div class="p-in"><p class="p-cap" style="color:var(--champagne)">Since 2012</p><div><p class="num" style="color:var(--champagne)">1,200</p><p class="p-disp" style="font-size:10cqw">families <i>home</i></p></div></div></div>
+        <!-- 6 just sold -->
+        <div class="post" style="background:var(--ivory);color:var(--onyx)"><div class="frame" style="border-color:rgba(110,26,31,.4)"></div><div class="p-in" style="align-items:center;text-align:center;justify-content:center;gap:4cqw"><p class="p-cap" style="color:var(--oxblood)">Tower B</p><p class="p-disp" style="color:var(--oxblood);font-size:16cqw">Sold <i>out</i></p><p style="font:300 4.6cqw/1.4 var(--f-body)">Thank you for your trust.<br>Tower C opens 15 Jan.</p></div></div>
+        <!-- 7 carousel cover -->
+        <div class="post" style="background:var(--oxblood);color:var(--ivory)"><div class="p-in"><p class="p-cap" style="color:var(--champagne)">Guide · 1/6</p><p class="p-disp" style="font-size:11.5cqw">5 things to check before buying a <i>luxury</i> home</p><p class="p-cap" style="font-size:3.4cqw">Swipe →</p></div></div>
+        <!-- 8 site visit -->
+        <div class="post"><div class="photo c"></div><div class="p-in" style="color:var(--ivory)"><p class="tag">Private preview</p><div><p class="p-disp" style="font-size:11cqw">Sat &amp; Sun<br><i>11 am – 6 pm</i></p><p class="p-cap" style="font-size:3.6cqw;margin-top:3cqw">Sample villa · Book a slot</p></div></div></div>
+        <!-- 9 festive -->
+        <div class="post" style="background:var(--onyx);color:var(--champagne)"><div class="frame"></div><div class="p-in" style="align-items:center;text-align:center;justify-content:center;gap:5cqw"><p class="p-cap">Season's greetings</p><p class="p-disp" style="color:var(--ivory)">May your home <i>glow</i></p><img class="mini-logo" src="logo-champagne.png" alt=""></div></div>
+      </div>
+    </div>
+    <div class="annot">
+      <p class="eyebrow">How the nine posts are built</p>
+      <ol>
+        <li><div><b>Listing</b><span>Full-bleed property photo, darkened at the bottom 40%. Name in Bodoni, price and BHK in caps, a champagne outlined tag top-left.</span></div></li>
+        <li><div><b>Brand statement</b><span>Oxblood ground, thin champagne frame inset 5%, logo centred. Four words or fewer.</span></div></li>
+        <li><div><b>Amenity</b><span>Photo with a series number (Amenities · 01) so the set reads as a collection.</span></div></li>
+        <li><div><b>Quote / testimonial</b><span>Stone ground with oxblood type. The only light-on-light tile, used to rest the eye.</span></div></li>
+        <li><div><b>Milestone</b><span>Onyx ground, one large number in champagne, the tower bars from the logo as a faint watermark.</span></div></li>
+        <li><div><b>Sold out / update</b><span>Ivory ground, oxblood headline, one line of body. Announcements never shout in red blocks.</span></div></li>
+        <li><div><b>Carousel cover</b><span>Oxblood ground, page count top-left, “Swipe →” bottom-left. Inside slides switch to ivory.</span></div></li>
+        <li><div><b>Site visit</b><span>Warm interior photo graded toward oxblood, date and time as the headline.</span></div></li>
+        <li><div><b>Festive</b><span>Onyx with champagne frame. Greeting in caps, wish in Bodoni, logo signs off. No clip-art diyas or confetti.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">04 · Stories &amp; reel covers</p><h2>Nine-sixteen, same rules</h2><p class="lede">Keep the top 250 px and bottom 340 px of every story free of text so the app's controls never cover it. Reel covers use the centre 1080 × 1350 so they still look right in the grid.</p></div>
+  <div class="stories">
+    <div><div class="story" style="background:var(--oxblood);color:var(--ivory)"><div class="frame"></div><div class="p-in"><p class="p-cap" style="color:var(--champagne)">Now open</p><div><p class="p-disp">The <i>Aurum</i> sample villa</p><p style="font:300 5cqw/1.5 var(--f-body);margin-top:5cqw">Walk through 3,800 sq ft of finished living, by appointment.</p></div><p class="cta" style="color:var(--champagne)">Book a viewing</p></div></div><p class="slabel">Launch story</p></div>
+    <div><div class="story"><div class="photo"></div><div class="p-in" style="color:var(--ivory)"><p class="tag" style="color:var(--champagne)">Reel</p><div><p class="p-cap" style="color:var(--champagne)">Inside · 32nd floor</p><p class="p-disp" style="margin-top:3cqw">A morning at the <i>penthouse</i></p></div><img class="mini-logo" src="logo-ivory.png" alt="" style="align-self:center;width:20cqw"></div></div><p class="slabel">Reel cover</p></div>
+    <div><div class="story" style="background:var(--stone);color:var(--oxblood)"><div class="p-in"><p class="p-cap">Ask Vega</p><p class="p-disp">What matters most in your <i>next</i> home?</p><div style="display:grid;gap:3cqw"><p class="cta" style="background:var(--ivory);border-color:transparent">The view</p><p class="cta" style="background:var(--ivory);border-color:transparent">The space</p><p class="cta" style="background:var(--ivory);border-color:transparent">The location</p></div></div></div><p class="slabel">Poll / engagement</p></div>
+    <div><div class="story" style="background:var(--onyx);color:var(--ivory)"><div class="towers" style="color:rgba(140,42,46,.35);height:55%"><span></span><span></span><span></span></div><div class="p-in"><p class="p-cap" style="color:var(--champagne)">Construction update</p><div><p class="num" style="color:var(--champagne);font-size:40cqw">78%</p><p class="p-disp" style="font-size:12cqw">Tower C <i>structure</i> complete</p></div><p class="p-cap" style="font-size:4cqw;color:#9E9286">November 2026</p></div></div><p class="slabel">Progress update</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">05 · Voice &amp; captions</p><h2>Quiet confidence</h2><p class="lede">Write like a concierge, not a broker. Short sentences, real specifics, no exclamation marks. Let the photos do the selling.</p></div>
+  <div class="voice">
+    <div class="box">
+      <h3>We sound</h3>
+      <div class="words"><span>Assured</span><span>Warm</span><span>Precise</span><span>Unhurried</span><span>Discreet</span></div>
+      <h3>We avoid</h3>
+      <div class="words no"><span>Hurry!!</span><span>Best price</span><span>Limited offer</span><span>Dream home 🔥</span><span>ALL CAPS</span></div>
+      <div class="swap">
+        <div><s>Book now!!! Limited units left 🔥🔥</s><span>Eight residences remain in Tower C.</span></div>
+        <div><s>Lavish world-class amenities</s><span>A 25 m infinity pool, 32 floors up.</span></div>
+        <div><s>Your dream home awaits!</s><span>Private viewings, Saturday and Sunday.</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Caption template</h3>
+      <p class="caption" id="cap">The Aurum Residences.
+Four-bedroom homes with double-height living and light from three sides.
+
+4 BHK · 3,800 sq ft · From ₹4.2 Cr
+Ready to move, Q1 2027
+
+Private viewings by appointment. Link in bio.
+
+#VegaHomes #LuxuryLiving #LuxuryHomes #4BHK #RealEstate #LiveAboveTheCity</p>
+      <button class="copybtn" id="copycap" type="button">Copy caption</button>
+      <p class="spec" style="font:500 .7rem/1.6 var(--f-caps);letter-spacing:.12em;color:var(--muted)">STRUCTURE: NAME · ONE FEELING LINE · SPECS · CTA · 5–8 HASHTAGS. ADD YOUR CITY TAG, E.G. #LUXURYHOMES&lt;CITY&gt;.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">06 · Weekly rhythm</p><h2>Four posts, five stories, two reels</h2><p class="lede">Four content pillars rotate through the week: <b>Listing</b>, <b>Lifestyle</b>, <b>Craft</b> (construction and materials) and <b>Trust</b> (owners, milestones, awards).</p></div>
+  <div class="cal"><table>
+    <thead><tr><th>Day</th><th>Feed</th><th>Story</th><th>Reel</th></tr></thead>
+    <tbody>
+      <tr><td>Monday</td><td><span class="pill l">Listing</span><small>Featured residence, photo post</small></td><td>Floor plan swipe-through</td><td>—</td></tr>
+      <tr><td>Tuesday</td><td>—</td><td>Construction progress</td><td><span class="pill c">Craft</span><small>Materials close-up, 15 s</small></td></tr>
+      <tr><td>Wednesday</td><td><span class="pill s">Lifestyle</span><small>Amenity series</small></td><td>Poll: “Ask Vega”</td><td>—</td></tr>
+      <tr><td>Thursday</td><td>—</td><td>Neighbourhood guide</td><td>—</td></tr>
+      <tr><td>Friday</td><td><span class="pill t">Trust</span><small>Owner quote or milestone</small></td><td>Weekend viewing slots</td><td><span class="pill l">Listing</span><small>Walkthrough, 30 s</small></td></tr>
+      <tr><td>Saturday</td><td><span class="pill l">Listing</span><small>Carousel guide or launch</small></td><td>Live from the sample villa</td><td>—</td></tr>
+      <tr><td>Sunday</td><td>—</td><td>Rest, or festive greeting</td><td>—</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="eyebrow">07 · Rules</p><h2>Keep it expensive</h2></div>
+  <div class="rules">
+    <div class="box do"><h3>Do</h3><ul>
+      <li>Use real photography shot at golden hour or with warm interior light. Grade slightly warm, lift the blacks a touch.</li>
+      <li>Leave 8% margin on every side. Empty space is part of the luxury.</li>
+      <li>Put the logo in champagne or ivory on dark grounds, oxblood on stone and ivory.</li>
+      <li>Use one italic word per headline, on the word that carries the feeling.</li>
+      <li>Show the price and size plainly. Confidence means no hidden numbers.</li>
+    </ul></div>
+    <div class="box dont"><h3>Don't</h3><ul>
+      <li>Put the oxblood logo on onyx or on busy photos. It disappears.</li>
+      <li>Use gold gradients, glitter, 3D text or drop shadows.</li>
+      <li>Use more than two typefaces on one post.</li>
+      <li>Stretch, recolor outside the palette, or redraw the lion.</li>
+      <li>Fill posts with stock skyline images of other cities.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Vega Homes · Luxury Living brand theme</span><span>Logo files here are traced from a photo. Ask your designer for the original vector (AI/SVG) before printing.</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const colors=[
+  ["Vega Oxblood","#6E1A1F","Primary ground, headlines on light","var(--ivory)"],
+  ["Garnet","#8C2A2E","Logo red, hover and highlight","var(--ivory)"],
+  ["Champagne","#C8A96A","Lines, small caps, logo on dark","var(--onyx)"],
+  ["Stone","#D9D6D0","Calm ground, quotes, rests","var(--oxblood)"],
+  ["Ivory","#F5F1EA","Text on dark, light posts","var(--oxblood)"],
+  ["Onyx","#16120F","Night ground, milestones","var(--champagne)"]
+];
+const sw=document.getElementById('swatches'),toast=document.getElementById('toast');
+let tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+async function copy(text,label){try{await navigator.clipboard.writeText(text);say(label+' copied')}catch(e){say('Select and copy: '+(text.length>20?'text highlighted':text))}}
+colors.forEach(([n,h,r,ink])=>{const d=document.createElement('div');d.className='sw';
+  d.innerHTML=`<div class="chip" style="background:${h}"><span style="color:${ink}">${n.split(' ').pop().toUpperCase()}</span></div><div class="info"><span class="name">${n}</span><span class="role">${r}</span><button type="button" id="c-${h.slice(1)}">${h}</button></div>`;
+  d.querySelector('button').onclick=()=>copy(h,h);sw.appendChild(d)});
+document.getElementById('copycap').onclick=()=>{const c=document.getElementById('cap');
+  navigator.clipboard.writeText(c.textContent).then(()=>say('Caption copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);say('Caption selected')})};
+</script>
