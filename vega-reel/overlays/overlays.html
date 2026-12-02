@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Montserrat:wght@500;600;700&family=Jost:wght@300;400&display=swap">
+<style>
+:root{--ox:#6E1A1F;--ch:#C8A96A;--iv:#F5F1EA;--on:#16120F}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+.f{position:absolute;inset:0;display:none}
+body[data-v="hook"] #hook,body[data-v="bug"] #bug,body[data-v="lower"] #lower,body[data-v="place"] #place,body[data-v="end"] #end{display:block}
+.caps{font:600 30px/1 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.disp{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1}
+/* hook lower block */
+#hook .grad{position:absolute;left:0;right:0;top:980px;height:940px;background:linear-gradient(180deg,rgba(22,18,15,0),rgba(22,18,15,.78) 40%,rgba(22,18,15,.88))}
+#hook .box{position:absolute;left:80px;right:80px;top:1150px;color:var(--iv);text-align:center;display:grid;gap:22px;justify-items:center}
+#hook .rule{display:flex;align-items:center;gap:22px;color:var(--ch)}
+#hook .rule::before,#hook .rule::after{content:"";width:90px;height:2px;background:var(--ch)}
+#hook .disp{font-size:132px}
+#hook .disp i{color:var(--ch)}
+/* bug */
+#bug img{position:absolute;right:56px;top:150px;width:120px;opacity:.85}
+/* outro lower third */
+#lower .grad{position:absolute;left:0;right:0;top:1180px;height:740px;background:linear-gradient(180deg,rgba(22,18,15,0),rgba(22,18,15,.8) 45%)}
+#lower .box{position:absolute;left:80px;right:80px;top:1340px;display:grid;gap:18px;color:var(--iv)}
+#lower .caps{color:var(--ch);font-size:28px}
+#lower .disp{font-size:84px}
+#lower .disp i{color:var(--ch)}
+#lower .line{width:120px;height:2px;background:var(--ch)}
+/* placeholder */
+#place{background:var(--ox);color:var(--iv)}
+#place .frame{position:absolute;inset:56px;border:2px solid rgba(200,169,106,.6)}
+#place .box{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:36px;text-align:center;padding:120px}
+#place .disp{font-size:120px}
+#place .disp i{color:var(--ch)}
+#place p.note{font:300 40px/1.4 Jost,sans-serif;color:#E8D9C9;max-width:760px}
+/* end card */
+#end{background:var(--on);color:var(--iv)}
+#end .frame{position:absolute;inset:56px;border:2px solid rgba(200,169,106,.55)}
+#end .box{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:44px;text-align:center}
+#end img{width:440px}
+#end .disp{font-size:96px}
+#end .disp i{color:var(--ch)}
+#end .cta{border:2px solid var(--ch);color:var(--ch);padding:30px 48px}
+#end .rule{display:flex;align-items:center;gap:22px;color:var(--ch)}
+#end .rule::before,#end .rule::after{content:"";width:80px;height:2px;background:var(--ch)}
+</style></head>
+<body data-v="hook">
+<div class="f" id="hook"><div class="grad"></div><div class="box">
+  <p class="caps rule">Vega Homes</p>
+  <p class="disp">₹1–2 Cr mein<br><i>kya aata hai?</i></p>
+</div></div>
+
+<div class="f" id="bug"><img src="logo-ivory.png" alt=""></div>
+
+<div class="f" id="lower"><div class="grad"></div><div class="box">
+  <p class="caps">Vega Homes · Luxury Living</p>
+  <p class="disp">Book a <i>private</i> viewing</p>
+  <div class="line"></div>
+</div></div>
+
+<div class="f" id="place"><div class="frame"></div><div class="box">
+  <p class="caps" style="color:var(--ch)">Property tour</p>
+  <p class="disp">Your property<br><i>clips go here</i></p>
+  <p class="note">Placeholder. Upload the clips from your “Vega homes” folder and I will cut them in.</p>
+</div></div>
+
+<div class="f" id="end"><div class="frame"></div><div class="box">
+  <img src="logo-champagne.png" alt="">
+  <p class="disp">Live <i>above</i><br>the ordinary</p>
+  <p class="caps cta">DM to book a viewing</p>
+</div></div>
+</body></html>
