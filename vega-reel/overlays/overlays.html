@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
 .f{position:absolute;inset:0;display:none}
-body[data-v="hook"] #hook,body[data-v="bug"] #bug,body[data-v="lower"] #lower,body[data-v="place"] #place,body[data-v="end"] #end{display:block}
+body[data-v="hook"] #hook,body[data-v="bug"] #bug,body[data-v="lower"] #lower,body[data-v="place"] #place,body[data-v="c1"] #c1,body[data-v="c2"] #c2,body[data-v="c3"] #c3,body[data-v="c4"] #c4,body[data-v="c5"] #c5,body[data-v="end"] #end{display:block}
 .caps{font:600 30px/1 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .disp{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1}
 /* hook lower block */
@@ -42,6 +42,20 @@ body[data-v="hook"] #hook,body[data-v="bug"] #bug,body[data-v="lower"] #lower,bo
 #end .cta{border:2px solid var(--ch);color:var(--ch);padding:30px 48px}
 #end .rule{display:flex;align-items:center;gap:22px;color:var(--ch)}
 #end .rule::before,#end .rule::after{content:"";width:80px;height:2px;background:var(--ch)}
+
+/* amenity cards */
+.card{position:absolute;inset:0}
+.card .frame{position:absolute;inset:56px;border:2px solid rgba(200,169,106,.55)}
+.card .box{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:40px;text-align:center;padding:120px}
+.card .disp{font-size:124px}
+.card .disp i{color:var(--ch)}
+.card .sub{font:300 44px/1.4 Jost,sans-serif;opacity:.85}
+.card .idx{font:400 30px/1 Montserrat,sans-serif;letter-spacing:.3em;opacity:.7}
+.card .towers{position:absolute;right:110px;bottom:0;display:flex;align-items:flex-end;gap:30px;height:46%;opacity:.12}
+.card .towers span{width:70px;background:currentColor;transform:skewY(-12deg);transform-origin:bottom}
+.card .towers span:nth-child(1){height:100%}.card .towers span:nth-child(2){height:78%}.card .towers span:nth-child(3){height:52%}
+.ox{background:var(--ox);color:var(--iv)}.on{background:var(--on);color:var(--iv)}.st{background:#D9D6D0;color:var(--ox)}
+.st .disp i{color:var(--ox)}.st .frame{border-color:rgba(110,26,31,.35)}
 </style></head>
 <body data-v="hook">
 <div class="f" id="hook"><div class="grad"></div><div class="box">
@@ -66,6 +80,11 @@ body[data-v="hook"] #hook,body[data-v="bug"] #bug,body[data-v="lower"] #lower,bo
 <div class="f" id="end"><div class="frame"></div><div class="box">
   <img src="logo-champagne.png" alt="">
   <p class="disp">Live <i>above</i><br>the ordinary</p>
-  <p class="caps cta">DM to book a viewing</p>
+  <p class="caps cta">DM to book a site visit</p>
 </div></div>
+<div class="f card ox" id="c1"><div class="towers"><span></span><span></span><span></span></div><div class="frame"></div><div class="box"><p class="caps" style="color:var(--ch)">The project</p><p class="disp">VVIP <i>Namah</i></p><p class="sub">Delhi Meerut Expressway</p><p class="idx">01 / 05</p></div></div>
+<div class="f card on" id="c2"><div class="towers"><span></span><span></span><span></span></div><div class="frame"></div><div class="box"><p class="caps" style="color:var(--ch)">Residences</p><p class="disp">3 &amp; 4 <i>BHK</i></p><p class="sub">Premium homes, built to last</p><p class="idx">02 / 05</p></div></div>
+<div class="f card st" id="c3"><div class="towers"><span></span><span></span><span></span></div><div class="frame"></div><div class="box"><p class="caps" style="color:var(--ox)">Clubhouse</p><p class="disp">Crystal <i>chandelier</i><br>clubhouse</p><p class="sub">Lounge · Bar · Card room</p><p class="idx">03 / 05</p></div></div>
+<div class="f card ox" id="c4"><div class="towers"><span></span><span></span><span></span></div><div class="frame"></div><div class="box"><p class="caps" style="color:var(--ch)">Amenities</p><p class="disp">Gym, kids’ zone<br>&amp; <i>games</i> lounge</p><p class="sub">Table tennis · Billiards · Air hockey</p><p class="idx">04 / 05</p></div></div>
+<div class="f card on" id="c5"><div class="towers"><span></span><span></span><span></span></div><div class="frame"></div><div class="box"><p class="caps" style="color:var(--ch)">Rooftop</p><p class="disp">Rooftop <i>chhatris</i></p><p class="sub">Skyline views from the top</p><p class="idx">05 / 05</p></div></div>
 </body></html>
