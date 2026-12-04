@@ -56,11 +56,11 @@ ffmpeg -v error -y -ss $OUT_START -t $OL -i src/outro2-12022.mov -loop 1 -i $O/l
 [b][l]overlay=0:0:shortest=1[bl];[bl][g]overlay=0:0:shortest=1,fade=in:st=0:d=0.2[v];
 [0:a]$VOICE,afade=in:d=0.08,afade=out:st=$(echo "$OL-0.3"|bc):d=0.3[a]" -map "[v]" -map "[a]" -t $OL $V $A "$T/4-outro2.mp4"
 
-# 4. End card (2 s)
-ffmpeg -v error -y -loop 1 -t 2 -i $O/end.png -i $SFX/impact.wav -i $SFX/ambient_pad.wav -filter_complex "
-[0:v]scale=1080:1920,setsar=1,fade=in:st=0:d=0.3,fade=out:st=1.7:d=0.3[v];
-[1:a]volume=0.6[i];[2:a]atrim=0:2,volume=0.4,afade=in:d=0.2,afade=out:st=1.4:d=0.6[p];
-[i][p]amix=inputs=2:duration=longest:normalize=0,atrim=0:2[a]" -map "[v]" -map "[a]" -t 2 $V $A "$T/5-end.mp4"
+# 4. End card (3 s, phone numbers)
+ffmpeg -v error -y -loop 1 -t 3 -i $O/end.png -i $SFX/impact.wav -i $SFX/ambient_pad.wav -filter_complex "
+[0:v]scale=1080:1920,setsar=1,fade=in:st=0:d=0.3,fade=out:st=2.7:d=0.3[v];
+[1:a]volume=0.6[i];[2:a]atrim=0:3,volume=0.4,afade=in:d=0.2,afade=out:st=2.4:d=0.6[p];
+[i][p]amix=inputs=2:duration=longest:normalize=0,atrim=0:3[a]" -map "[v]" -map "[a]" -t 3 $V $A "$T/5-end.mp4"
 
 printf "file '%s'\n" 1-hook.mp4 2-property.mp4 4-outro2.mp4 5-end.mp4 > "$T/list.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$T/list.txt" $V $A -movflags +faststart out/vega-homes-reel.mp4
